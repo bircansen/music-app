@@ -6,6 +6,7 @@ import HomeIcon from '@mui/icons-material/Home'
 import IconButton from '@mui/material/IconButton'
 import { useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
+import { Box } from '@mui/material'
 
 function Header() {
   const { playlist } = useSelector((store) => store.musics)
@@ -14,20 +15,23 @@ function Header() {
   const [selectedValue, setSelectedValue] = useState(null)
 
   return (
-    <div
-      style={{
+    <Box
+      sx={{
         display: 'flex',
+        flexDirection: { xs: 'column', sm: 'row' },
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '10px 20px',
+        p: { xs: 1, sm: 2 },
+        gap: { xs: 1, sm: 0 },
         backgroundColor: '#f5f5f5',
+        width: '100%',
       }}
     >
       <Autocomplete
         disablePortal
         options={playlist}
         getOptionLabel={(option) => option.name}
-        sx={{ width: 300 }}
+        sx={{ width: { xs: '100%', sm: 300 } }}
         value={selectedValue}
         inputValue={inputValue}
         onInputChange={(event, newInputValue) => {
@@ -37,19 +41,27 @@ function Header() {
           setSelectedValue(newValue)
           if (newValue) navigate(`/music-details/${newValue.id}`)
         }}
-        renderInput={(params) => <TextField {...params} label="Musics" />}
+        renderInput={(params) => <TextField {...params} label="Musics" size="small" />}
       />
-      <div style={{ display: 'flex', gap: '10px' }}>
+
+      <Box
+        sx={{
+          display: 'flex',
+          gap: { xs: 1, sm: 2 },
+          mt: { xs: 1, sm: 0 },
+          justifyContent: { xs: 'center', sm: 'flex-end' },
+          width: { xs: '100%', sm: 'auto' },
+        }}
+      >
         <IconButton onClick={() => navigate('/favorites')} color="error">
           <FavoriteIcon />
         </IconButton>
         <IconButton onClick={() => navigate('/')} color="primary">
           <HomeIcon />
         </IconButton>
-      </div>
-    </div>
+      </Box>
+    </Box>
   )
 }
 
 export default Header
-

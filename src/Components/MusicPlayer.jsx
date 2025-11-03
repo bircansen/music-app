@@ -22,22 +22,21 @@ import {
   FavoriteBorder,
 } from '@mui/icons-material'
 import { addFavorite, removeFavorite } from '../Slices/favoritesSlice'
-import { setCurrentSong } from '../Slices/musicSlice' 
+import { setCurrentSong } from '../Slices/musicSlice'
 
 function MusicPlayer() {
   const dispatch = useDispatch()
   const { id } = useParams()
-  const { playlist, currentSong } = useSelector((store) => store.musics) 
+  const { playlist, currentSong } = useSelector((store) => store.musics)
   const { favorites } = useSelector((store) => store.favorites)
   const audioRef = useRef(null)
 
-  const [track, setTrack] = useState(currentSong || null) 
+  const [track, setTrack] = useState(currentSong || null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [paused, setPaused] = useState(true)
   const [position, setPosition] = useState(0)
   const [duration, setDuration] = useState(0)
   const [open, setOpen] = useState(false)
-
 
   useEffect(() => {
     if (playlist && playlist.length > 0) {
@@ -50,9 +49,7 @@ function MusicPlayer() {
   }, [playlist, id, dispatch])
 
   useEffect(() => {
-    if (!track && currentSong) {
-      setTrack(currentSong)
-    }
+    if (!track && currentSong) setTrack(currentSong)
   }, [currentSong, track])
 
   useEffect(() => {
@@ -104,29 +101,35 @@ function MusicPlayer() {
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`
   }
 
-  if (!track) {
+  if (!track)
     return (
       <div style={{ textAlign: 'center', padding: '50px' }}>
         Şarkı bulunamadı...
       </div>
     )
-  }
 
   return (
     <Paper
       elevation={6}
       sx={{
-        width: '100%',
-        maxWidth: 600,
-        margin: '40px auto',
-        p: 3,
+        width: { xs: '95%', sm: 500, md: 600 },
+        margin: { xs: '20px auto', sm: '40px auto' },
+        p: { xs: 2, sm: 3 },
         borderRadius: 4,
         backgroundColor: (theme) =>
           theme.palette.mode === 'dark' ? '#121212' : '#f9f9f9',
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-        <Box sx={{ width: 120, height: 120, mr: 2 }}>
+
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { xs: 'center', sm: 'flex-start' },
+          mb: 2,
+        }}
+      >
+        <Box sx={{ width: { xs: 180, sm: 120 }, height: { xs: 180, sm: 120 }, mr: { xs: 0, sm: 2 }, mb: { xs: 2, sm: 0 } }}>
           <img
             src={track.album_image}
             alt={track.name}
@@ -138,7 +141,7 @@ function MusicPlayer() {
             }}
           />
         </Box>
-        <Box sx={{ minWidth: 0 }}>
+        <Box sx={{ minWidth: 0, textAlign: { xs: 'center', sm: 'left' } }}>
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
             {track.artist_name}
           </Typography>
@@ -159,9 +162,9 @@ function MusicPlayer() {
         sx={{
           mb: 1,
           color: (theme) =>
-            theme.palette.mode === 'dark' ? '#1db954' : '#555', // Spotify tarzı
+            theme.palette.mode === 'dark' ? '#1db954' : '#555',
           '& .MuiSlider-rail': { opacity: 0.28, backgroundColor: '#999' },
-          '& .MuiSlider-thumb': { width: 10, height: 10 },
+          '& .MuiSlider-thumb': { width: { xs: 12, sm: 10 }, height: { xs: 12, sm: 10 } },
         }}
       />
       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
@@ -176,7 +179,8 @@ function MusicPlayer() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: 2,
+          gap: { xs: 1, sm: 2 },
+          flexWrap: 'wrap',
           mb: 2,
         }}
       >
@@ -188,9 +192,9 @@ function MusicPlayer() {
           onClick={handlePlayPause}
         >
           {paused ? (
-            <PlayArrowRounded sx={{ fontSize: '3rem', color: '#313432ff' }} />
+            <PlayArrowRounded sx={{ fontSize: { xs: '2.5rem', sm: '3rem' }, color: '#313432ff' }} />
           ) : (
-            <PauseRounded sx={{ fontSize: '3rem', color: '#313432ff' }} />
+            <PauseRounded sx={{ fontSize: { xs: '2.5rem', sm: '3rem' }, color: '#313432ff' }} />
           )}
         </IconButton>
         <IconButton aria-label="next song">
@@ -198,7 +202,12 @@ function MusicPlayer() {
         </IconButton>
       </Box>
 
-      <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        alignItems="center"
+        sx={{ mb: 2 }}
+      >
         <VolumeDownRounded />
         <Slider
           aria-label="Volume"
@@ -237,7 +246,7 @@ function MusicPlayer() {
             top: 80,
             right: 16,
             zIndex: 9999,
-            width: 300,
+            width: { xs: 250, sm: 300 },
           }}
         >
           <Alert
@@ -262,4 +271,3 @@ function MusicPlayer() {
 }
 
 export default MusicPlayer
-
